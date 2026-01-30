@@ -1,0 +1,162 @@
+<div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 800px; margin: 20px auto; color: #333; line-height: 1.6;">
+    
+    <div style="text-align: center; background: #f0f8ff; padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 1px solid #d0e1f9;">
+        <h2 style="margin: 0; color: #0056b3;">「学びの共同体」を深める対話</h2>
+        <p style="margin: 10px 0; font-weight: bold; color: #555;">先生方の「本音の疑問」をAIにぶつけてみましょう。</p>
+        
+        <div style="display: inline-block; text-align: left; background: #fff; padding: 15px; border-radius: 10px; border: 1px dashed #0056b3; font-size: 0.9em;">
+            <strong>【このツールの目的】</strong><br>
+            「探究と協同の学び」を進める中で生じる、現場のリアルな悩みや疑問をAIに投げかけてみましょう。<br>
+            佐藤学氏の理論や学習科学の知見を借りて、私たちの実践を支える言葉を探します。
+        </div>
+    </div>
+
+    <div style="border-left: 5px solid #1a73e8; padding-left: 15px; margin-bottom: 20px;">
+        <h3 style="margin: 0; color: #1a73e8;">Part 1: 「探究と協同」のモヤモヤを晴らす</h3>
+        <p style="margin: 5px 0; font-size: 0.9em; color: #666;">きれいごとではなく、理論的な裏付けを確認します。</p>
+    </div>
+    <div id="card-container-1" style="display: grid; gap: 20px; margin-bottom: 50px;"></div>
+
+    <div style="border-left: 5px solid #d96b00; padding-left: 15px; margin-bottom: 20px;">
+        <h3 style="margin: 0; color: #d96b00;">Part 2: 現場の「あるある」な悩み</h3>
+        <p style="margin: 5px 0; font-size: 0.9em; color: #666;">基礎学力、生徒指導、受験... 痛いところを突いてみましょう。</p>
+    </div>
+    <div id="card-container-2" style="display: grid; gap: 20px;"></div>
+    
+    <p style="text-align: center; margin-top: 40px; font-style: italic; color: #666;">
+        AIの回答を叩き台に、隣の先生と「私たちの学校ではどうだろう？」と話し合ってみてください。
+    </p>
+
+    <div id="custom-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; align-items: center; justify-content: center;">
+        
+        <div style="background: white; padding: 30px; border-radius: 12px; max-width: 600px; width: 90%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.3); box-sizing: border-box;">
+            
+            <h3 style="color: #1a73e8; margin-top: 0; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px;">コピーしました！</h3>
+            
+            <div style="text-align: left; margin: 20px 0; color: #333; line-height: 1.8; font-size: 1.05em;">
+                <p><strong>【次の手順】</strong></p>
+                <ol style="padding-left: 20px; margin-bottom: 20px;">
+                    <li>Geminiが開いたら、まず<strong>モデル設定</strong>を確認
+                        <div style="background: #e8f0fe; padding: 8px 12px; border-radius: 6px; margin: 5px 0; font-size: 0.95em; border-left: 4px solid #1a73e8;">
+                            <strong>重要：</strong>画面の表示（右下など）が「高速」や「思考」になっている場合は、<br>
+                            <span style="color: #d93025; font-weight: bold;">「 Pro 」モード</span> に切り替えてください。
+                        </div>
+                    </li>
+                    <li>入力欄をクリックし、<strong><span style="background:#eee; padding:2px 5px; border-radius:4px;">Ctrl</span> + <span style="background:#eee; padding:2px 5px; border-radius:4px;">V</span></strong> で貼り付け</li>
+                    <li>送信ボタンを押す</li>
+                </ol>
+                
+                <p style="background: #fff4e6; padding: 15px; border-radius: 8px; border-left: 4px solid #d96b00;">
+                    <strong>【ここからが本番です】</strong><br>
+                    Geminiの回答が全てではありません。<br>
+                    「本当にそうか？」「具体的には？」など、疑問に思ったことは<strong>率直に何度も問い返して</strong>ください。<br>
+                    その対話こそが、探究的な学びになります。
+                </p>
+            </div>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button onclick="closeModalAndOpenGemini()" style="padding: 15px 40px; background: #1a73e8; color: white; border: none; border-radius: 30px; font-weight: bold; font-size: 1.1em; cursor: pointer; box-shadow: 0 4px 6px rgba(26, 115, 232, 0.3); transition: background 0.2s;">Geminiを開いて対話を始める</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/**
+ * データセット1：理論と「学びの共同体」の接続
+ */
+const supportivePrompts = [
+    {
+        title: "「話し合う」より「聴く」が大事って本当？",
+        desc: "活発な議論よりも、静かなケアの関係が育つ理由",
+        text: "【「聴く」関係と心理的安全性】\n私は中学校の教員で、佐藤学氏の提唱する「学びの共同体」に取り組んでいます。学びの共同体では「発言すること」よりも「聴くこと」が重視されますが、これは自己決定理論における【関係性（他者とのつながり）】や、Googleの研究する【心理的安全性】とどうリンクしていますか？単に仲が良いだけでなく、ケアし合いながら学ぶ関係が、思春期の生徒の「強さ」をどう育むのか解説してください。"
+    },
+    {
+        title: "難しい課題、ついていけない子が心配...",
+        desc: "背伸びをするような「ジャンプの課題」の意味",
+        text: "【ジャンプの課題と生徒の成長】\n私は中学校の教員です。「学びの共同体」では、教科書レベルを超えた「ジャンプの課題（発展的な探究課題）」を扱いますが、ついていけない生徒が出るのではないかと不安があります。しかし、キャロル・ドゥエックの「グロース・マインドセット（脳は変われる）」の視点から見ると、あえて背伸びをするような課題に協同で挑むことには、どのような脳科学的・心理的な意義があるのでしょうか？"
+    },
+    {
+        title: "テストの点数にならない力って、意味あるの？",
+        desc: "「非認知能力」をどう評価し、伝えるか",
+        text: "【テストの点数と非認知能力】\n私は中学校の教員です。ヘックマンの非認知能力（やり抜く力など）が重要だと言われますが、現場ではどうしても定期テストの点数が気になります。「探究と協同の学び」のプロセスそのものが、ペーパーテストでは測れない「人間の強さ」や「将来の幸福」にどう直結しているのか、保護者や生徒にも納得できるロジックで教えてください。"
+    }
+];
+
+/**
+ * データセット2：現場の不安・批判的検証
+ */
+const criticalPrompts = [
+    {
+        title: "基礎ができてないのに、探究なんて無理では？",
+        desc: "「教えてくれない」という不満への向き合い方",
+        text: "【基礎学力と探究学習の関係】\n私は中学校の教員です。「学びの共同体」に取り組み、「教え込み」から「学び合い」へ転換しようとしていますが、正直なところ「基礎学力が定着しないのではないか」という不安が拭えません。また、生徒からも「先生、もっと詳しく教えて」と言われることがあります。ハッティの研究などが示す「直接教授法の有効性」も踏まえた上で、それでもなお、私たちが「安易に教えず、探究させる」ことの教育的価値は何なのでしょうか？"
+    },
+    {
+        title: "「一人でやりたい」と言う子、無理に参加させるべき？",
+        desc: "内向的な生徒にとっての「協同」の形とは",
+        text: "【内向的な生徒への配慮】\n私は中学校の教員です。協同的な学びを進める中で、どうしてもグループに入りたがらない生徒や、ずっと黙っている生徒がいます。「学びの共同体」は「一人も見捨てない」を掲げますが、無理に形だけのグループに入れることは、スーザン・ケインが言うような「内向的な生徒の苦痛」になりませんか？「孤独」と「孤立」の違いも含め、こうした生徒の「参加」をどう捉えればよいかアドバイスをください。"
+    },
+    {
+        title: "「入試の役に立つのか？」と聞かれたら...",
+        desc: "受験勉強と探究学習の両立について",
+        text: "【高校入試と協同的な学び】\n私は中学校の教員です。中3の担任として、高校入試という現実と向き合っています。保護者や生徒からは「グループワークをしている暇があったら、過去問を解かせたい」という声も聞こえます。近年の入試傾向（思考力・判断力・表現力の重視）を踏まえ、「探究と協同の学び」こそが、実は「最強の受験対策」になり得るという根拠はありますか？論理的に説明したいです。"
+    },
+    {
+        title: "教室がうるさくなるのが怖い...",
+        desc: "「学びのざわめき」と「学級崩壊」の境界線",
+        text: "【教室の規律と「学びのざわめき」】\n私は中学校の教員です。これまで「静かに先生の話を聞く」ことが規律だと思ってきました。「学びの共同体」が目指す「ざわめきのある教室」と、いわゆる「学級崩壊」の境界線がわからず、コントロールを失うのが怖いです。「良い矛盾（探究による活発なノイズ）」と「悪い矛盾（無秩序）」をどう見極め、教師はどのような立ち位置で振る舞えばよいのでしょうか？"
+    }
+];
+
+/**
+ * カード生成関数
+ */
+function renderCards(data, containerId, btnColor) {
+    const container = document.getElementById(containerId);
+    
+    data.forEach((item, index) => {
+        const textId = `p-text-${containerId}-${index}`;
+        
+        const card = document.createElement('div');
+        card.style = "border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); transition: transform 0.2s;";
+        
+        card.innerHTML = `
+            <h3 style="margin: 0 0 8px 0; color: ${btnColor}; font-size: 1.1em;">${item.title}</h3>
+            <p style="margin: 0 0 15px 0; font-size: 0.9em; color: #666;">${item.desc}</p>
+            <textarea id="${textId}" readonly style="width: 100%; height: 150px; margin-bottom: 12px; padding: 10px; border: 1px solid #f0f0f0; background: #f8f9fa; border-radius: 6px; font-size: 0.85em; resize: none; color: #444; line-height: 1.5;">${item.text}</textarea>
+            <button onclick="copyAndShowModal('${textId}')" style="width: 100%; padding: 12px; background: ${btnColor}; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 1em;">コピーしてGeminiを開く</button>
+        `;
+        
+        container.appendChild(card);
+    });
+}
+
+/**
+ * 実行
+ */
+renderCards(supportivePrompts, 'card-container-1', '#1a73e8'); // 青色系
+renderCards(criticalPrompts, 'card-container-2', '#d96b00');   // オレンジ系
+
+/**
+ * ポップアップ（モーダル）の制御
+ */
+function copyAndShowModal(targetId) {
+    const copyText = document.getElementById(targetId);
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+
+    // モーダルを表示
+    const modal = document.getElementById('custom-modal');
+    modal.style.display = 'flex';
+}
+
+function closeModalAndOpenGemini() {
+    // モーダルを閉じる
+    document.getElementById('custom-modal').style.display = 'none';
+    
+    // Geminiを開く
+    window.open("https://gemini.google.com/app", "_blank");
+}
+</script>
